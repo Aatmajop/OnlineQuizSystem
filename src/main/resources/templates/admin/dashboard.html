@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell">
+    <nav class="topbar">
+        <div>
+            <p class="eyebrow">Admin Module</p>
+            <h1>Dashboard</h1>
+        </div>
+        <form method="post" th:action="@{/admin/logout}">
+            <button class="btn secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <section class="layout-two">
+        <div class="card">
+            <h2>Add MCQ Question</h2>
+            <form method="post" th:action="@{/admin/questions}" class="form-grid">
+                <label>Question Text
+                    <textarea name="questionText" rows="4" required></textarea>
+                </label>
+                <label>Option A <input type="text" name="optionA" required></label>
+                <label>Option B <input type="text" name="optionB" required></label>
+                <label>Option C <input type="text" name="optionC" required></label>
+                <label>Option D <input type="text" name="optionD" required></label>
+                <label>Correct Answer
+                    <select name="correctAnswer" required>
+                        <option value="">Select</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </label>
+                <button class="btn primary full" type="submit">Save Question</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Result History</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Total</th>
+                        <th>Correct</th>
+                        <th>%</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="result : ${results}">
+                        <td th:text="${result.username}"></td>
+                        <td th:text="${result.totalQuestions}"></td>
+                        <td th:text="${result.correctAnswers}"></td>
+                        <td th:text="${#numbers.formatDecimal(result.percentage, 1, 2)}"></td>
+                        <td><span class="pill" th:classappend="${result.status == 'PASS' ? ' pass' : ' fail'}" th:text="${result.status}"></span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(results)}">
+                        <td colspan="5">No result history found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Question Bank</h2>
+        <div class="question-list">
+            <article class="question-row" th:each="question : ${questions}">
+                <div>
+                    <p class="qid" th:text="'Question ID: ' + ${question.id}"></p>
+                    <h3 th:text="${question.questionText}"></h3>
+                    <p class="muted" th:text="'A. ' + ${question.optionA}"></p>
+                    <p class="muted" th:text="'B. ' + ${question.optionB}"></p>
+                    <p class="muted" th:text="'C. ' + ${question.optionC}"></p>
+                    <p class="muted" th:text="'D. ' + ${question.optionD}"></p>
+                    <p><strong th:text="'Correct Answer: ' + ${question.correctAnswer}"></strong></p>
+                </div>
+                <form method="post" th:action="@{/admin/questions/{id}/delete(id=${question.id})}" onsubmit="return confirm('Delete this question?');">
+                    <button class="btn danger" type="submit">Remove</button>
+                </form>
+            </article>
+            <p class="muted" th:if="${#lists.isEmpty(questions)}">No questions available.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

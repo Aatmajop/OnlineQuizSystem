@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <a class="back-link" th:href="@{/}">Back to home</a>
+    <section class="card">
+        <p class="eyebrow">Secure Access</p>
+        <h1>Admin Login</h1>
+        <p class="muted">Use the administrator credentials to manage MCQ questions and view quiz results.</p>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+        <form method="post" th:action="@{/admin/login}" class="form-grid">
+            <label>
+                Username
+                <input type="text" name="username" required autocomplete="username" placeholder="admin">
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" required autocomplete="current-password" placeholder="admin123">
+            </label>
+            <button class="btn primary full" type="submit">Login</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

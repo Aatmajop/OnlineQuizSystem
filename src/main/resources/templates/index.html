@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell home-shell">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Java + MySQL Web Application</p>
+            <h1>Online Quiz System</h1>
+            <p class="lead">Attempt MCQ quizzes with a competitive timer, instant scoring, answer review, and permanent MySQL result storage.</p>
+            <div class="actions">
+                <a class="btn primary" th:href="@{/quiz/start}">Start Quiz</a>
+                <a class="btn secondary" th:href="@{/admin/login}">Admin Login</a>
+            </div>
+        </div>
+        <div class="hero-panel">
+            <div class="metric">
+                <span>Admin</span>
+                <strong>Add, view, remove questions</strong>
+            </div>
+            <div class="metric">
+                <span>User</span>
+                <strong>Navigate MCQs and submit</strong>
+            </div>
+            <div class="metric">
+                <span>Timer</span>
+                <strong>Auto-submit on expiry</strong>
+            </div>
+            <div class="metric">
+                <span>Database</span>
+                <strong>MySQL persistence</strong>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

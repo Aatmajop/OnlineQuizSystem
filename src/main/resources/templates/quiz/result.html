@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result | Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="card result-card">
+        <p class="eyebrow">Final Result</p>
+        <h1 th:text="'Result ID: ' + ${resultView.resultId}"></h1>
+        <div class="score-grid">
+            <div><span>User</span><strong th:text="${resultView.result.username}"></strong></div>
+            <div><span>Total</span><strong th:text="${resultView.result.totalQuestions}"></strong></div>
+            <div><span>Correct</span><strong th:text="${resultView.result.correctAnswers}"></strong></div>
+            <div><span>Wrong</span><strong th:text="${resultView.result.wrongAnswers}"></strong></div>
+            <div><span>Percentage</span><strong th:text="${#numbers.formatDecimal(resultView.result.percentage, 1, 2)} + '%'"></strong></div>
+            <div><span>Status</span><strong th:text="${resultView.result.status}"></strong></div>
+        </div>
+        <div class="actions">
+            <a class="btn primary" th:href="@{/quiz/start}">Try Again</a>
+            <a class="btn secondary" th:href="@{/}">Home</a>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Answer Review</h2>
+        <article class="review-row" th:each="review, stat : ${resultView.reviews}">
+            <p class="qid" th:text="'Question ' + ${stat.count}"></p>
+            <h3 th:text="${review.question.questionText}"></h3>
+            <p>Your Answer:
+                <strong th:text="${review.selectedAnswerDisplay}"></strong>
+            </p>
+            <p>Correct Answer:
+                <strong th:text="${review.question.correctAnswer} + ' - ' + ${review.question.correctOptionText}"></strong>
+            </p>
+            <span class="pill" th:classappend="${review.correct ? ' pass' : ' fail'}" th:text="${review.resultLabel}"></span>
+        </article>
+    </section>
+</main>
+</body>
+</html>

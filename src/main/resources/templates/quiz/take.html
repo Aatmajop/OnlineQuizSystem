@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell quiz-shell">
+    <nav class="topbar sticky">
+        <div>
+            <p class="eyebrow">Quiz Dashboard</p>
+            <h1 th:text="'Welcome, ' + ${username}"></h1>
+        </div>
+        <div class="timer" id="timer" th:attr="data-seconds=${totalSeconds}">00:00</div>
+    </nav>
+
+    <form id="quizForm" method="post" th:action="@{/quiz/submit}">
+        <input type="hidden" name="username" th:value="${username}">
+        <section class="quiz-card"
+                 th:each="question, stat : ${questions}"
+                 th:attr="data-index=${stat.index}"
+                 th:classappend="${stat.index == 0} ? ' active' : ''">
+            <p class="qid" th:text="'Question ' + ${stat.count} + ' of ' + ${#lists.size(questions)}"></p>
+            <h2 th:text="${question.questionText}"></h2>
+            <div class="options">
+                <label><input type="radio" th:name="'answer_' + ${question.id}" value="A"> <span th:text="'A. ' + ${question.optionA}"></span></label>
+                <label><input type="radio" th:name="'answer_' + ${question.id}" value="B"> <span th:text="'B. ' + ${question.optionB}"></span></label>
+                <label><input type="radio" th:name="'answer_' + ${question.id}" value="C"> <span th:text="'C. ' + ${question.optionC}"></span></label>
+                <label><input type="radio" th:name="'answer_' + ${question.id}" value="D"> <span th:text="'D. ' + ${question.optionD}"></span></label>
+            </div>
+        </section>
+
+        <div class="quiz-controls">
+            <button class="btn secondary" type="button" id="prevBtn">Previous</button>
+            <span id="progressText"></span>
+            <button class="btn secondary" type="button" id="nextBtn">Next</button>
+            <button class="btn primary" type="submit">Submit Quiz</button>
+        </div>
+    </form>
+</main>
+<script th:src="@{/js/quiz.js}"></script>
+</body>
+</html>

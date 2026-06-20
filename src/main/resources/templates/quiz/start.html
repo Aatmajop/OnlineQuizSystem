@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Quiz | Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="shell narrow">
+    <a class="back-link" th:href="@{/}">Back to home</a>
+    <section class="card">
+        <p class="eyebrow">User Module</p>
+        <h1>Start Quiz</h1>
+        <p class="muted">Enter your name and begin the timed MCQ test. The quiz submits automatically when time expires.</p>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+        <form method="post" th:action="@{/quiz}" class="form-grid">
+            <label>
+                Your Name
+                <input type="text" name="username" required placeholder="Enter your name">
+            </label>
+            <button class="btn primary full" type="submit">Begin Quiz</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
